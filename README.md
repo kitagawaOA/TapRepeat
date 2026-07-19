@@ -116,7 +116,13 @@ Android accepts an update only when its application ID and signing identity matc
 
 ## Release verification
 
-Official binaries, when available, are distributed through this repository's GitHub Releases page. Each release should provide a signed APK and a SHA-256 checksum. The signing-certificate fingerprint should be recorded in the corresponding release notes.
+Official binaries are distributed through this repository's GitHub Releases page. Each release provides a signed APK and its SHA-256 checksum.
+
+The official TapRepeat signing certificate is available at [`docs/signing/taprepeat-release.pem`](docs/signing/taprepeat-release.pem).
+
+- Signing certificate SHA-256: `5A:2C:4E:62:2E:1D:CD:27:A9:F0:5A:FB:AE:90:AA:98:38:20:79:71:A8:62:C3:88:F8:17:A8:59:4C:FE:65:FA`
+
+Before installing an update, confirm that the APK is signed with this certificate and that its SHA-256 checksum matches the value published in the corresponding GitHub Release.
 
 ## Contributing and security
 
@@ -126,4 +132,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a change. Report securi
 
 TapRepeat's original source code and artwork are licensed under the [Apache License 2.0](LICENSE). Dependency acknowledgements are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and runtime copies are included under `app/src/main/assets/legal/`.
 
-Copyright 2026 The TapRepeat Authors
+Copyright 2026 Yu Kitagawa
