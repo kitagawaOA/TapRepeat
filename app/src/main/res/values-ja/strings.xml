@@ -1,0 +1,105 @@
+<resources>
+    <string name="service_name">TapRepeat 操作サービス</string>
+    <string name="service_description">指定した1か所を、毎回ランダムに選んだ待機時間でタップします。</string>
+
+    <string name="hero_overline">1点タップオートメーション</string>
+    <string name="hero_subtitle">1つの位置を、正確なランダム間隔で繰り返しタップ。</string>
+    <string name="usage_note">パネルは左右の端へ吸着します。位置を決めたらターゲットを固定できます。</string>
+
+    <string name="language_title">アプリの言語</string>
+    <string name="language_description">フローティング操作パネルにも反映されます。</string>
+    <string name="language_english">English</string>
+    <string name="language_japanese">日本語</string>
+
+    <string name="section_timing">タップ設定</string>
+    <string name="section_safety">安全動作とオーバーレイ</string>
+    <string name="section_system">システム状態</string>
+    <string name="title_settings">間隔と回数</string>
+    <string name="timing_description">待機時間の範囲と実行するタップ回数を設定します。</string>
+    <string name="preset_label">クイックプリセット</string>
+    <string name="preset_fast">高速</string>
+    <string name="preset_standard">標準</string>
+    <string name="preset_slow">低速</string>
+    <string name="preset_my">カスタム</string>
+    <string name="min_interval">最小待機時間</string>
+    <string name="max_interval">最大待機時間</string>
+    <string name="click_count">タップ回数</string>
+    <string name="count_helper">0にすると、停止するまで無制限に実行します</string>
+    <string name="start_delay">開始前カウントダウン</string>
+    <string name="delay_zero">0秒</string>
+    <string name="delay_three">3秒</string>
+    <string name="delay_five">5秒</string>
+
+    <string name="safety_title">安全な動作</string>
+    <string name="safety_description">自動停止の条件とパネルの動きを設定します。</string>
+    <string name="max_runtime">最大実行時間</string>
+    <string name="runtime_unit">分</string>
+    <string name="runtime_helper">0は時間制限なし。最大1,440分まで</string>
+    <string name="stop_on_screen_off">画面OFF・ロック時に停止</string>
+    <string name="stop_on_screen_off_description">端末のロックや画面OFFを検知すると直ちに停止します</string>
+    <string name="auto_collapse_panel">開始後にパネルを小さくする</string>
+    <string name="auto_collapse_description">移動できる小型停止ボタンだけを画面に残します</string>
+    <string name="haptic_feedback">開始・停止時に短く振動</string>
+    <string name="haptic_description">端末の触覚フィードバック設定に従います</string>
+    <string name="save_settings">カスタムプリセットとして保存</string>
+    <string name="show_overlay">フローティング操作を表示</string>
+
+    <string name="system_description">権限とタップエンジンの状態</string>
+    <string name="accessibility_status">ユーザー補助サービス</string>
+    <string name="overlay_status">他のアプリの上に表示</string>
+    <string name="execution_status">実行状態</string>
+    <string name="status_value">●  %1$s  ·  %2$s</string>
+    <string name="enabled">有効</string>
+    <string name="disabled">無効</string>
+    <string name="granted">許可済み</string>
+    <string name="not_granted">未許可</string>
+    <string name="saved">設定をカスタムプリセットとして保存しました</string>
+    <string name="my_preset_missing">カスタムプリセットはまだありません。現在の設定を先に保存してください。</string>
+
+    <string name="permission_accessibility_prompt">TapRepeatのユーザー補助サービスを有効にしてください。</string>
+    <string name="permission_overlay_prompt">TapRepeatの「他のアプリの上に表示」を許可してください。</string>
+    <string name="overlay_shown">タップ位置とフローティング操作を表示しました。</string>
+    <string name="overlay_show_failed">オーバーレイを表示できません。2つの権限を確認してください。</string>
+    <string name="service_connecting">ユーザー補助サービスへの接続待ちです。もう一度ボタンを押してください。</string>
+
+    <string name="error_interval_range">1〜3,600,000 msの整数を入力してください</string>
+    <string name="error_click_count_range">0〜1,000,000回で入力してください。0は無制限です</string>
+    <string name="error_runtime_range">0〜1,440分で入力してください。0は無制限です</string>
+    <string name="error_start_delay">開始待機は0秒、3秒、5秒から選んでください</string>
+    <string name="error_interval_order">最大待機時間は最小待機時間以上にしてください</string>
+
+    <string name="state_stopped">停止中</string>
+    <string name="state_screen_off_stopped">画面OFFを検知して停止しました</string>
+    <string name="state_quick_stopped">すぐに停止しました</string>
+    <string name="state_accessibility_interrupted">ユーザー補助サービスが中断されました</string>
+    <string name="state_overlay_permission_required">オーバーレイ権限が必要です</string>
+    <string name="state_overlay_unavailable">オーバーレイを表示できません</string>
+    <string name="state_invalid_saved_settings">保存された設定値が不正です</string>
+    <string name="state_countdown">開始まで %1$d 秒</string>
+    <string name="state_unlock_before_start">画面ロックを解除してから開始してください</string>
+    <string name="state_runtime_limit">最大実行時間に達しました</string>
+    <string name="state_waiting">待機中 · %1$d ms</string>
+    <string name="state_target_unavailable">タップ位置を取得できません</string>
+    <string name="state_tapping">タップ実行中</string>
+    <string name="state_gesture_cancelled">タップ操作がキャンセルされました</string>
+    <string name="state_gesture_failed">タップ操作を開始できませんでした</string>
+    <string name="state_completed">指定回数のタップが完了しました</string>
+    <string name="state_accessibility_disabled">ユーザー補助サービスが無効になりました</string>
+    <string name="state_service_stopped">サービスが終了しました</string>
+
+    <string name="overlay_start">開始</string>
+    <string name="overlay_stop">停止</string>
+    <string name="overlay_quick_stop">すぐ停止</string>
+    <string name="overlay_count_unlimited">タップ  %1$d / ∞</string>
+    <string name="overlay_count_limited">タップ  %1$d / %2$d</string>
+    <string name="drag_panel_description">フローティングパネルを移動</string>
+    <string name="close_overlay_description">フローティング操作を閉じる</string>
+    <string name="marker_description">タップ位置。停止中はドラッグできます。</string>
+    <string name="toggle_clicker_description">繰り返しタップを開始または停止</string>
+    <string name="quick_stop_description">繰り返しタップをすぐに停止</string>
+    <string name="collapse_panel_description">フローティングパネルを小さくする</string>
+    <string name="expand_panel_description">フローティングパネルを元に戻す</string>
+    <string name="marker_lock_description">タップ位置を固定または解除</string>
+    <string name="marker_locked_description">固定されたタップ位置</string>
+    <string name="compact_stop_description">すぐ停止。ドラッグで移動できます。</string>
+</resources>

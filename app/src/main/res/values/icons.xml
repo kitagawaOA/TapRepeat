@@ -1,0 +1,5 @@
+<resources>
+    <color name="ic_launcher_background">#050A14</color>
+    <item name="ic_launcher" type="mipmap">@mipmap/ic_app_icon</item>
+    <item name="ic_launcher_round" type="mipmap">@mipmap/ic_app_icon</item>
+</resources>

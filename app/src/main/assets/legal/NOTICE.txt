@@ -1,0 +1,8 @@
+TapRepeat
+Copyright 2026 The TapRepeat Authors
+
+This product includes software developed by the Android Open Source Project,
+Google Material Components for Android, and JetBrains.
+
+Runtime dependencies in this APK are licensed under the Apache License 2.0.
+See Apache-2.0.txt in this directory for the license terms.

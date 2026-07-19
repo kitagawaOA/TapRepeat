@@ -1,0 +1,34 @@
+<resources>
+    <color name="seed">#58E5FF</color>
+    <color name="screen_background">#070B14</color>
+    <color name="surface_card">#D90D1526</color>
+    <color name="surface_card_strong">#F2111B30</color>
+    <color name="surface_input">#B50A1222</color>
+    <color name="surface_status">#99121C30</color>
+    <color name="outline_soft">#334EEAFF</color>
+    <color name="outline_medium">#6658E5FF</color>
+    <color name="text_primary">#F3F7FF</color>
+    <color name="text_secondary">#A9B8D2</color>
+    <color name="text_tertiary">#73839F</color>
+    <color name="accent_cyan">#58E5FF</color>
+    <color name="accent_cyan_dark">#082A3A</color>
+    <color name="accent_violet">#9B7BFF</color>
+    <color name="accent_rose">#FF6C93</color>
+    <color name="on_accent">#031218</color>
+
+    <color name="on_danger">#FFF3F7</color>
+    <color name="marker_halo">#4427DDF5</color>
+    <color name="marker_ring">#67E8FF</color>
+    <color name="marker_accent">#A98BFF</color>
+    <color name="marker_core">#F8FCFF</color>
+    <color name="control_panel_background">#D00A1120</color>
+    <color name="control_panel_background_end">#D8171230</color>
+    <color name="control_panel_outline">#704CEAFF</color>
+    <color name="control_primary">#58E5FF</color>
+    <color name="control_toggle_stop">#9B7BFF</color>
+    <color name="control_safe_background">#E61A1423</color>
+    <color name="control_text_primary">#F4F8FF</color>
+    <color name="control_text_secondary">#9EADC7</color>
+    <color name="control_drag_handle">#A5152A43</color>
+    <color name="on_control_drag_handle">#04131B</color>
+</resources>

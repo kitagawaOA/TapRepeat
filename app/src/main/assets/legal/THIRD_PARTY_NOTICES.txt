@@ -1,0 +1,12 @@
+TapRepeat runtime dependencies
+
+AndroidX Core KTX 1.15.0
+AndroidX AppCompat 1.7.0
+Material Components for Android 1.12.0
+Kotlin standard library
+
+These components are licensed under the Apache License 2.0. Their source and
+project notices are available from the Android Open Source Project, the
+Material Components for Android project, and JetBrains. Build-time and
+test-only dependencies are documented in THIRD_PARTY_NOTICES.md in the source
+distribution.

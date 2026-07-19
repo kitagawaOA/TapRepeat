@@ -1,0 +1,109 @@
+<resources>
+    <string name="app_name" translatable="false">TapRepeat</string>
+    <string name="app_version" translatable="false">v%1$s</string>
+    <string name="service_name">TapRepeat automation service</string>
+    <string name="service_description">Taps one selected point using a new random delay before every tap.</string>
+
+    <string name="hero_overline">ONE-POINT TAP AUTOMATION</string>
+    <string name="hero_subtitle">Repeat one tap with precise, randomized timing.</string>
+    <string name="usage_note">The panel snaps to either edge. Lock the target when its position is set.</string>
+
+    <string name="language_title">App language</string>
+    <string name="language_description">Also changes the floating controls.</string>
+    <string name="language_english">English</string>
+    <string name="language_japanese">日本語</string>
+
+    <string name="section_timing">TAP PROFILE</string>
+    <string name="section_safety">SAFETY &amp; OVERLAY</string>
+    <string name="section_system">SYSTEM STATUS</string>
+    <string name="title_settings">Timing and repeats</string>
+    <string name="timing_description">Set the delay range and how many taps to run.</string>
+    <string name="preset_label">QUICK PRESETS</string>
+    <string name="preset_fast">FAST</string>
+    <string name="preset_standard">STANDARD</string>
+    <string name="preset_slow">SLOW</string>
+    <string name="preset_my">CUSTOM</string>
+    <string name="min_interval">Minimum delay</string>
+    <string name="max_interval">Maximum delay</string>
+    <string name="click_count">Tap count</string>
+    <string name="interval_unit" translatable="false">ms</string>
+    <string name="count_helper">Use 0 to keep tapping until you stop it</string>
+    <string name="start_delay">Start countdown</string>
+    <string name="delay_zero">0 sec</string>
+    <string name="delay_three">3 sec</string>
+    <string name="delay_five">5 sec</string>
+
+    <string name="safety_title">Safe operation</string>
+    <string name="safety_description">Set automatic stop conditions and panel behavior.</string>
+    <string name="max_runtime">Maximum run time</string>
+    <string name="runtime_unit">min</string>
+    <string name="runtime_helper">0 means no limit; maximum 1,440 minutes</string>
+    <string name="stop_on_screen_off">Stop when the screen turns off</string>
+    <string name="stop_on_screen_off_description">Stops immediately when the device locks or the screen turns off</string>
+    <string name="auto_collapse_panel">Minimize the panel after starting</string>
+    <string name="auto_collapse_description">Keeps a small movable stop button on screen</string>
+    <string name="haptic_feedback">Vibrate briefly on start and stop</string>
+    <string name="haptic_description">Follows the device’s haptic feedback settings</string>
+    <string name="save_settings">Save as Custom preset</string>
+    <string name="show_overlay">Show floating controls</string>
+
+    <string name="system_description">Permissions and tap engine status</string>
+    <string name="accessibility_status">Accessibility service</string>
+    <string name="overlay_status">Display over apps</string>
+    <string name="execution_status">Run status</string>
+    <string name="integer_value" translatable="false">%1$d</string>
+    <string name="status_value">●  %1$s  ·  %2$s</string>
+    <string name="enabled">Enabled</string>
+    <string name="disabled">Disabled</string>
+    <string name="granted">Allowed</string>
+    <string name="not_granted">Not allowed</string>
+    <string name="saved">Settings saved as the Custom preset</string>
+    <string name="my_preset_missing">No Custom preset yet. Save the current values first.</string>
+
+    <string name="permission_accessibility_prompt">Enable the TapRepeat accessibility service.</string>
+    <string name="permission_overlay_prompt">Allow TapRepeat to display over other apps.</string>
+    <string name="overlay_shown">Tap target and floating controls are now visible.</string>
+    <string name="overlay_show_failed">Couldn’t show the overlay. Check both permissions.</string>
+    <string name="service_connecting">Waiting for the accessibility service. Tap the button again.</string>
+
+    <string name="error_interval_range">Enter a whole number from 1 to 3,600,000 ms</string>
+    <string name="error_click_count_range">Enter 0 to 1,000,000 taps; 0 means unlimited</string>
+    <string name="error_runtime_range">Enter 0 to 1,440 minutes; 0 means unlimited</string>
+    <string name="error_start_delay">Choose a 0, 3, or 5 second countdown</string>
+    <string name="error_interval_order">Maximum delay must be at least the minimum delay</string>
+
+    <string name="state_stopped">Stopped</string>
+    <string name="state_screen_off_stopped">Screen turned off — stopped</string>
+    <string name="state_quick_stopped">Stopped immediately</string>
+    <string name="state_accessibility_interrupted">Accessibility service interrupted</string>
+    <string name="state_overlay_permission_required">Overlay permission required</string>
+    <string name="state_overlay_unavailable">Overlay unavailable</string>
+    <string name="state_invalid_saved_settings">Saved settings are invalid</string>
+    <string name="state_countdown">Starting in %1$d s</string>
+    <string name="state_unlock_before_start">Unlock the screen before starting</string>
+    <string name="state_runtime_limit">Run-time limit reached</string>
+    <string name="state_waiting">Waiting · %1$d ms</string>
+    <string name="state_target_unavailable">Tap target unavailable</string>
+    <string name="state_tapping">Tapping</string>
+    <string name="state_gesture_cancelled">Tap gesture cancelled</string>
+    <string name="state_gesture_failed">Couldn’t start the tap gesture</string>
+    <string name="state_completed">Tap count completed</string>
+    <string name="state_accessibility_disabled">Accessibility service disabled</string>
+    <string name="state_service_stopped">Service stopped</string>
+
+    <string name="overlay_start">Start</string>
+    <string name="overlay_stop">Stop</string>
+    <string name="overlay_quick_stop">Stop now</string>
+    <string name="overlay_count_unlimited">Taps  %1$d / ∞</string>
+    <string name="overlay_count_limited">Taps  %1$d / %2$d</string>
+    <string name="drag_panel_description">Move the floating panel</string>
+    <string name="close_overlay_description">Close the floating controls</string>
+    <string name="marker_description">Tap target. Drag it while stopped.</string>
+    <string name="toggle_clicker_description">Start or stop repeated tapping</string>
+    <string name="quick_stop_description">Stop repeated tapping immediately</string>
+    <string name="collapse_panel_description">Minimize the floating panel</string>
+    <string name="expand_panel_description">Restore the full floating panel</string>
+    <string name="marker_lock_description">Lock or unlock the tap target</string>
+    <string name="marker_locked_description">Locked tap target</string>
+    <string name="compact_stop_description">Stop immediately. Drag to move this button.</string>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+    <item name="overlay_drag_handle_tag" type="id" />
+    <item name="overlay_compact_stop_tag" type="id" />
+</resources>
