@@ -17,25 +17,21 @@ TapRepeat is a focused, offline Android auto-clicker for repeating taps at one s
 - Fast, Standard, Slow, and custom presets
 - Optional haptic feedback and automatic panel minimization
 - English and Japanese in-app language selection
-- Settings and overlay positions stored with `SharedPreferences`
+- Settings and overlay positions stored locally on the device
 - No automatic tapping after a device restart
 
 ## Privacy and permissions
 
-TapRepeat has no Internet permission and contains no advertising, analytics, telemetry, or external communication code. It does not request camera, microphone, location, contacts, or storage access.
+TapRepeat works fully offline: it has no Internet permission and no advertising, analytics, or telemetry. It requires only two Android capabilities:
 
-App settings are excluded from Android backup and remain on the device where they were created.
-
-The app requires two Android capabilities:
-
-1. **Accessibility service** — used only to dispatch tap gestures. The service does not request window content and ignores accessibility events.
+1. **Accessibility service** — used only to dispatch tap gestures. The service does not read window content or accessibility events.
 2. **Display over other apps** — used to show the draggable target and controls.
 
 See [PRIVACY.md](PRIVACY.md) for the complete privacy statement.
 
 ## Install
 
-Download the APK and its checksum from the matching entry on the project's GitHub Releases page. Verify the SHA-256 checksum before installing the APK.
+Download the APK and its SHA-256 checksum from the project's GitHub Releases page, and verify them as described in [Release verification](#release-verification).
 
 With Android platform tools and a connected device, install or update the app with:
 
@@ -43,7 +39,7 @@ With Android platform tools and a connected device, install or update the app wi
 adb install -r TapRepeat-v1.0.0.apk
 ```
 
-The `-r` option preserves app data only when the installed build has the same application ID and signing certificate.
+Android accepts an update, and `-r` preserves app data, only when the application ID and signing certificate match the installed app.
 
 ## Grant the required access
 
@@ -74,7 +70,6 @@ Requirements:
 - JDK 17
 - Android SDK 35
 - Android SDK Build Tools 35.0.0
-- Android 7.0 or later (API 24+) for the target device
 
 Open the project root in Android Studio and let Gradle sync, or build from a terminal.
 
@@ -108,21 +103,15 @@ Run the same checks used by continuous integration:
 | --- | --- |
 | Application ID | `net.kitagy.taprepeat` |
 | Version | `1.0.0` (`versionCode` 1) |
-| Minimum SDK | 24 |
+| Minimum SDK | 24 (Android 7.0) |
 | Target SDK | 35 |
 | Compile SDK | 35 |
 
-Android accepts an update only when its application ID and signing identity match the installed app.
-
 ## Release verification
 
-Official binaries are distributed through this repository's GitHub Releases page. Each release provides a signed APK and its SHA-256 checksum.
-
-The official TapRepeat signing certificate is available at [`docs/signing/taprepeat-release.pem`](docs/signing/taprepeat-release.pem).
+Each GitHub Release provides a signed APK and its SHA-256 checksum. Before installing, confirm that the APK's checksum matches the published value and that the APK is signed with the official certificate, [`docs/signing/taprepeat-release.pem`](docs/signing/taprepeat-release.pem):
 
 - Signing certificate SHA-256: `5A:2C:4E:62:2E:1D:CD:27:A9:F0:5A:FB:AE:90:AA:98:38:20:79:71:A8:62:C3:88:F8:17:A8:59:4C:FE:65:FA`
-
-Before installing an update, confirm that the APK is signed with this certificate and that its SHA-256 checksum matches the value published in the corresponding GitHub Release.
 
 ## Contributing and security
 

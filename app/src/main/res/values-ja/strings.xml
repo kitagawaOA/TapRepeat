@@ -8,8 +8,6 @@
 
     <string name="language_title">アプリの言語</string>
     <string name="language_description">フローティング操作パネルにも反映されます。</string>
-    <string name="language_english">English</string>
-    <string name="language_japanese">日本語</string>
 
     <string name="section_timing">タップ設定</string>
     <string name="section_safety">安全動作とオーバーレイ</string>
@@ -48,7 +46,6 @@
     <string name="accessibility_status">ユーザー補助サービス</string>
     <string name="overlay_status">他のアプリの上に表示</string>
     <string name="execution_status">実行状態</string>
-    <string name="status_value">●  %1$s  ·  %2$s</string>
     <string name="enabled">有効</string>
     <string name="disabled">無効</string>
     <string name="granted">許可済み</string>

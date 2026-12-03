@@ -62,7 +62,9 @@ class AutoClickAccessibilityService : AccessibilityService() {
                 if (isRunning) stopClicking() else startClicking()
             },
             onImmediateStopRequested = {
-                stopClicking(R.string.state_quick_stopped)
+                // Closing the panel or pressing "Stop now" while idle must not
+                // overwrite the last result (for example "Tap count completed").
+                if (isRunning) stopClicking(R.string.state_quick_stopped)
             },
         )
         registerScreenStateReceiver()
@@ -79,7 +81,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
     }
 
     override fun onInterrupt() {
-        stopClicking(R.string.state_accessibility_interrupted)
+        if (isRunning) stopClicking(R.string.state_accessibility_interrupted)
     }
 
     fun showOverlay(): Boolean {

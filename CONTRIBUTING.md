@@ -4,9 +4,7 @@ Thank you for helping improve TapRepeat.
 
 ## Development setup
 
-1. Install Android Studio, JDK 17, Android SDK 35, and Build Tools 35.0.0.
-2. Clone the repository and open its root directory in Android Studio.
-3. Let Gradle sync and run:
+Install the toolchain listed under [Build from source](README.md#build-from-source), open the repository root in Android Studio, and run the same checks as continuous integration before submitting a change:
 
 ```bash
 ./gradlew testDebugUnitTest lintDebug assembleDebug

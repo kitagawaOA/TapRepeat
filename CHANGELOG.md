@@ -2,6 +2,14 @@
 
 All notable changes to TapRepeat are documented in this file. The project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- "Stop now", closing the floating panel, and accessibility interruptions no longer replace the last result (for example "Tap count completed") when nothing is running
+- The floating panel no longer becomes slightly more transparent after each drag
+- The highlighted quick preset now follows manually edited values, and tapping the selected preset no longer deselects it
+
 ## [1.0.0] - 2026-07-18
 
 ### Added
