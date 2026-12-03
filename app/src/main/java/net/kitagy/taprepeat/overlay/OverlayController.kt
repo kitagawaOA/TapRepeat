@@ -580,13 +580,13 @@ class OverlayController(
                     true
                 }
                 MotionEvent.ACTION_UP -> {
-                    panel.alpha = CONTROL_PANEL_REST_ALPHA
+                    panel.alpha = CONTROL_ROOT_ALPHA
                     snapControlToNearestEdge(panel, params, save = true)
                     handle.performClick()
                     true
                 }
                 MotionEvent.ACTION_CANCEL -> {
-                    panel.alpha = CONTROL_PANEL_REST_ALPHA
+                    panel.alpha = CONTROL_ROOT_ALPHA
                     snapControlToNearestEdge(panel, params, save = true)
                     true
                 }
@@ -631,7 +631,7 @@ class OverlayController(
                     true
                 }
                 MotionEvent.ACTION_UP -> {
-                    panel.alpha = CONTROL_PANEL_REST_ALPHA
+                    panel.alpha = CONTROL_ROOT_ALPHA
                     if (moved) {
                         snapControlToNearestEdge(panel, params, save = true)
                     } else {
@@ -640,7 +640,7 @@ class OverlayController(
                     true
                 }
                 MotionEvent.ACTION_CANCEL -> {
-                    panel.alpha = CONTROL_PANEL_REST_ALPHA
+                    panel.alpha = CONTROL_ROOT_ALPHA
                     if (moved) snapControlToNearestEdge(panel, params, save = true)
                     true
                 }
@@ -853,6 +853,11 @@ class OverlayController(
         private const val DRAG_THRESHOLD_DP = 5
         private const val CONTROL_PANEL_REST_ALPHA = 0.98f
         private const val CONTROL_PANEL_DRAG_ALPHA = 0.72f
+
+        // The full panel card already carries CONTROL_PANEL_REST_ALPHA, so the
+        // window root must return to fully opaque after a drag instead of
+        // compounding the two alpha values.
+        private const val CONTROL_ROOT_ALPHA = 1f
         private const val MARKER_STOPPED_ALPHA = 0.94f
         private const val MARKER_LOCKED_ALPHA = 0.72f
         private const val MARKER_RUNNING_ALPHA = 0.46f

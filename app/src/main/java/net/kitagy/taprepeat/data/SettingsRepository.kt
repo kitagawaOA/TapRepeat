@@ -109,8 +109,6 @@ class SettingsRepository(context: Context) {
 
     private fun longPreference(key: String, defaultValue: Long): Long =
         when (val value = rawPreference(key)) {
-            is Long -> value
-            is Int -> value.toLong()
             is Number -> value.toLong()
             is String -> value.toLongOrNull() ?: defaultValue
             else -> defaultValue
@@ -118,8 +116,6 @@ class SettingsRepository(context: Context) {
 
     private fun intPreference(key: String, defaultValue: Int): Int {
         val parsed = when (val value = rawPreference(key)) {
-            is Int -> value.toLong()
-            is Long -> value
             is Number -> value.toLong()
             is String -> value.toLongOrNull()
             else -> null

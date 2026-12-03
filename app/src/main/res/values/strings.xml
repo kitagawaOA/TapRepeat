@@ -10,8 +10,8 @@
 
     <string name="language_title">App language</string>
     <string name="language_description">Also changes the floating controls.</string>
-    <string name="language_english">English</string>
-    <string name="language_japanese">日本語</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_japanese" translatable="false">日本語</string>
 
     <string name="section_timing">TAP PROFILE</string>
     <string name="section_safety">SAFETY &amp; OVERLAY</string>
@@ -52,7 +52,7 @@
     <string name="overlay_status">Display over apps</string>
     <string name="execution_status">Run status</string>
     <string name="integer_value" translatable="false">%1$d</string>
-    <string name="status_value">●  %1$s  ·  %2$s</string>
+    <string name="status_value" translatable="false">●  %1$s  ·  %2$s</string>
     <string name="enabled">Enabled</string>
     <string name="disabled">Disabled</string>
     <string name="granted">Allowed</string>

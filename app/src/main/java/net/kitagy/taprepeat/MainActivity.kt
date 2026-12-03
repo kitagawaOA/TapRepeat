@@ -19,6 +19,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.core.widget.doAfterTextChanged
 import net.kitagy.taprepeat.accessibility.AutoClickAccessibilityService
 import net.kitagy.taprepeat.automation.EngineSnapshot
 import net.kitagy.taprepeat.automation.EngineState
@@ -26,7 +27,6 @@ import net.kitagy.taprepeat.data.SettingsRepository
 import net.kitagy.taprepeat.databinding.ActivityMainBinding
 import net.kitagy.taprepeat.model.BuiltInPresets
 import net.kitagy.taprepeat.model.ClickPreset
-import net.kitagy.taprepeat.model.ClickSettings
 import net.kitagy.taprepeat.model.SettingsField
 import net.kitagy.taprepeat.model.SettingsValidationResult
 import net.kitagy.taprepeat.model.SettingsValidator
@@ -39,6 +39,7 @@ class MainActivity : AppCompatActivity() {
     private val mainHandler = Handler(Looper.getMainLooper())
     private var permissionFlowActive = false
     private var selectedStartDelaySeconds = SettingsRepository.DEFAULT_START_DELAY_SECONDS
+    private var applyingPreset = false
 
     private val stateListener: (EngineSnapshot) -> Unit = { snapshot ->
         runOnUiThread { showEngineState(snapshot) }
@@ -107,16 +108,33 @@ class MainActivity : AppCompatActivity() {
                 else -> 3
             }
         }
-        binding.presetFastButton.setOnClickListener { applyPreset(BuiltInPresets.FAST) }
-        binding.presetStandardButton.setOnClickListener { applyPreset(BuiltInPresets.STANDARD) }
-        binding.presetSlowButton.setOnClickListener { applyPreset(BuiltInPresets.SLOW) }
+        binding.presetFastButton.setOnClickListener {
+            applyPreset(BuiltInPresets.FAST, R.id.presetFastButton)
+        }
+        binding.presetStandardButton.setOnClickListener {
+            applyPreset(BuiltInPresets.STANDARD, R.id.presetStandardButton)
+        }
+        binding.presetSlowButton.setOnClickListener {
+            applyPreset(BuiltInPresets.SLOW, R.id.presetSlowButton)
+        }
         binding.presetMyButton.setOnClickListener {
             val preset = repository.loadCustomPreset()
             if (preset == null) {
                 binding.presetGroup.clearChecked()
                 toast(getString(R.string.my_preset_missing))
             } else {
-                applyPreset(preset)
+                applyPreset(preset, R.id.presetMyButton)
+            }
+        }
+        // Keep the highlighted preset in sync with the values actually entered,
+        // so a manual edit never leaves a stale preset selected.
+        listOf(
+            binding.minIntervalInput,
+            binding.maxIntervalInput,
+            binding.clickCountInput,
+        ).forEach { input ->
+            input.doAfterTextChanged {
+                if (!applyingPreset) selectPresetMatchingInputs()
             }
         }
     }
@@ -169,22 +187,30 @@ class MainActivity : AppCompatActivity() {
                 else -> R.id.delayThreeButton
             },
         )
-        selectMatchingPreset(settings)
     }
 
-    private fun selectMatchingPreset(settings: ClickSettings) {
-        val current = ClickPreset(
-            settings.minIntervalMs,
-            settings.maxIntervalMs,
-            settings.clickCount,
-        )
-        val presetButton = when (current) {
-            BuiltInPresets.FAST -> R.id.presetFastButton
-            BuiltInPresets.STANDARD -> R.id.presetStandardButton
-            BuiltInPresets.SLOW -> R.id.presetSlowButton
-            repository.loadCustomPreset() -> R.id.presetMyButton
-            else -> null
+    private fun selectPresetMatchingInputs() {
+        val minInterval = binding.minIntervalInput.text?.toString()?.trim()?.toLongOrNull()
+        val maxInterval = binding.maxIntervalInput.text?.toString()?.trim()?.toLongOrNull()
+        val clickCount = binding.clickCountInput.text?.toString()?.trim()?.toIntOrNull()
+        if (minInterval == null || maxInterval == null || clickCount == null) {
+            binding.presetGroup.clearChecked()
+            return
         }
+        selectMatchingPreset(ClickPreset(minInterval, maxInterval, clickCount))
+    }
+
+    private fun selectMatchingPreset(current: ClickPreset) {
+        val matchingButtons = listOf(
+            R.id.presetFastButton to BuiltInPresets.FAST,
+            R.id.presetStandardButton to BuiltInPresets.STANDARD,
+            R.id.presetSlowButton to BuiltInPresets.SLOW,
+            R.id.presetMyButton to repository.loadCustomPreset(),
+        ).filter { (_, preset) -> preset == current }.map { (buttonId, _) -> buttonId }
+
+        // Keep the user's choice when a custom preset equals a built-in one.
+        if (binding.presetGroup.checkedButtonId in matchingButtons) return
+        val presetButton = matchingButtons.firstOrNull()
         if (presetButton == null) {
             binding.presetGroup.clearChecked()
         } else {
@@ -192,10 +218,17 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun applyPreset(preset: ClickPreset) {
-        binding.minIntervalInput.setText(getString(R.string.integer_value, preset.minIntervalMs))
-        binding.maxIntervalInput.setText(getString(R.string.integer_value, preset.maxIntervalMs))
-        binding.clickCountInput.setText(getString(R.string.integer_value, preset.clickCount))
+    private fun applyPreset(preset: ClickPreset, presetButtonId: Int) {
+        applyingPreset = true
+        try {
+            binding.minIntervalInput.setText(getString(R.string.integer_value, preset.minIntervalMs))
+            binding.maxIntervalInput.setText(getString(R.string.integer_value, preset.maxIntervalMs))
+            binding.clickCountInput.setText(getString(R.string.integer_value, preset.clickCount))
+        } finally {
+            applyingPreset = false
+        }
+        // Tapping an already selected preset would otherwise toggle it off.
+        binding.presetGroup.check(presetButtonId)
         clearInputErrors()
     }
 
